@@ -1,5 +1,6 @@
 ﻿namespace PwshVirt.Test;
 
+#pragma warning disable CA1515
 [TestClass]
 public class GuesetFileFlushInputTest
 {
@@ -15,3 +16,4 @@ public class GuesetFileFlushInputTest
         Assert.AreEqual(/*lang=json,strict*/ "{\"execute\":\"action\",\"arguments\":{\"handle\":1}}", json);
     }
 }
+#pragma warning restore CA1515

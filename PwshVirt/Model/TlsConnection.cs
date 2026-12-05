@@ -61,7 +61,15 @@ public class TlsConnection : Connection
         }
         else
         {
+#if NETSTANDARD2_0
             var cert = new X509Certificate2(pfxPath);
+#else
+            var cert = X509CertificateLoader.LoadPkcs12FromFile(
+                pfxPath,
+                null,
+                X509KeyStorageFlags.DefaultKeySet,
+                Pkcs12LoaderLimits.DangerousNoLimits);
+#endif
             var certs = new X509CertificateCollection(new X509Certificate[] { cert });
 #if NETSTANDARD2_0
             var protocols = SslProtocols.Default | SslProtocols.Tls12;

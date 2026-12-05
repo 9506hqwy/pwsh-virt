@@ -1,5 +1,6 @@
 ﻿namespace PwshVirt.Test;
 
+#pragma warning disable CA1515
 [TestClass]
 public class GuesetFileWriteOutputTest
 {
@@ -13,3 +14,4 @@ public class GuesetFileWriteOutputTest
         Assert.IsTrue(m.Return.Eof);
     }
 }
+#pragma warning restore CA1515

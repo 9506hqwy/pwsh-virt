@@ -1,5 +1,6 @@
 ﻿namespace PwshVirt.Test;
 
+#pragma warning disable CA1515
 [TestClass]
 public class ConnectVirtServerTest : TestCase
 {
@@ -72,3 +73,4 @@ public class ConnectVirtServerTest : TestCase
         }
     }
 }
+#pragma warning restore CA1515

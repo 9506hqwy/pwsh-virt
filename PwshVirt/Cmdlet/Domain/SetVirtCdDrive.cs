@@ -43,11 +43,7 @@ public class SetVirtCdDrive : PwshVirtCmdlet
         switch (this.ParameterSetName)
         {
             case KeyEject:
-                if (drive.Source is not null)
-                {
-                    drive.Source.File = null;
-                }
-
+                drive.Source?.File = null;
                 break;
 
             case KeyInsert:

@@ -1,5 +1,6 @@
 ﻿namespace PwshVirt.Test;
 
+#pragma warning disable CA1515
 [TestClass]
 [Ignore]
 public class NewVirtStoragePoolTest : TestCase
@@ -119,3 +120,4 @@ public class NewVirtStoragePoolTest : TestCase
         }
     }
 }
+#pragma warning restore CA1515

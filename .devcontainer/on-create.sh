@@ -75,7 +75,7 @@ dotnet tool install -g dotnet-trace
 dotnet tool install -g CycloneDX
 
 # Install PowerShell
-PWSH_VERSION="7.6.1"
+PWSH_VERSION="7.6.6"
 curl -fsSLO --output-dir /tmp "https://github.com/PowerShell/PowerShell/releases/download/v${PWSH_VERSION}/powershell_${PWSH_VERSION}-1.deb_amd64.deb"
 sudo dpkg -i "/tmp/powershell_${PWSH_VERSION}-1.deb_amd64.deb"
 rm "/tmp/powershell_${PWSH_VERSION}-1.deb_amd64.deb"

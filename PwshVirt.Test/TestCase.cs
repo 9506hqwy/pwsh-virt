@@ -1,6 +1,7 @@
-﻿#pragma warning disable CA1052
-namespace PwshVirt.Test;
+﻿namespace PwshVirt.Test;
 
+#pragma warning disable CA1052
+#pragma warning disable CA1515
 public class TestCase
 {
     internal static PowerShell CreateShell()
@@ -21,4 +22,5 @@ public class TestCase
         return shell.HadErrors ? throw new Exception(shell.Streams.Error.First().Exception.Message) : ret;
     }
 }
+#pragma warning restore CA1515
 #pragma warning restore CA1052

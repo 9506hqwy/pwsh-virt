@@ -1,5 +1,6 @@
 ﻿namespace PwshVirt.Test;
 
+#pragma warning disable CA1515
 [TestClass]
 [Ignore]
 public class ImportVirtStorageVolTest : TestCase
@@ -49,3 +50,4 @@ public class ImportVirtStorageVolTest : TestCase
         }
     }
 }
+#pragma warning restore CA1515

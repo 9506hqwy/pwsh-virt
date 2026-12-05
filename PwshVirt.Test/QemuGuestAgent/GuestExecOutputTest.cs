@@ -1,5 +1,6 @@
 ﻿namespace PwshVirt.Test;
 
+#pragma warning disable CA1515
 [TestClass]
 public class GuestExecOutputTest
 {
@@ -12,3 +13,4 @@ public class GuestExecOutputTest
         Assert.AreEqual(1, m.Return.Pid);
     }
 }
+#pragma warning restore CA1515

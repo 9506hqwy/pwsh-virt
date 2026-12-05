@@ -1,5 +1,6 @@
 ﻿namespace PwshVirt.Test;
 
+#pragma warning disable CA1515
 [TestClass]
 public class GuestExecInputTest
 {
@@ -20,3 +21,4 @@ public class GuestExecInputTest
         Assert.AreEqual(/*lang=json,strict*/ "{\"execute\":\"action\",\"arguments\":{\"path\":\"a\",\"arg\":[\"b\"],\"input-data\":\"c\",\"capture-output\":true}}", json);
     }
 }
+#pragma warning restore CA1515
