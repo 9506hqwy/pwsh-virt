@@ -64,7 +64,16 @@
     <None Include="..\README.md" Pack="true" PackagePath="" />
   </ItemGroup>
 
-  <Target Name="UpdateHelp" AfterTargets="Publish">
+  <Target Name="UpdateHelpDesk" AfterTargets="Publish" Condition=" '$(TargetFramework)' == 'netstandard2.0' ">
+    <PropertyGroup Condition="'$(PsModuleDir)' == ''">
+      <PsModuleDir>$(ProjectDir)$(PublishDir)</PsModuleDir>
+    </PropertyGroup>
+    <Exec Command="powershell -c &quot;import-module '$(PsModuleDir)PwshVirt.psd1' ; Update-CommandHelp '$(SolutionDir)docs\en-US\*' ; Update-CommandHelp '$(SolutionDir)docs\ja-JP\*'&quot;" />
+    <Exec Command="powershell -c &quot;Export-MamlCommandHelp (Import-MarkdownCommandHelp '$(SolutionDir)docs\en-US\*') -OutputFolder '$(PsModuleDir)en-US' -Force&quot;" />
+    <Exec Command="powershell -c &quot;Export-MamlCommandHelp (Import-MarkdownCommandHelp '$(SolutionDir)docs\ja-JP\*') -OutputFolder '$(PsModuleDir)ja-JP' -Force&quot;" />
+  </Target>
+
+  <Target Name="UpdateHelpCore" AfterTargets="Publish" Condition=" '$(TargetFramework)' == 'net10.0' ">
     <PropertyGroup Condition="'$(PsModuleDir)' == ''">
       <PsModuleDir>$(ProjectDir)$(PublishDir)</PsModuleDir>
     </PropertyGroup>
