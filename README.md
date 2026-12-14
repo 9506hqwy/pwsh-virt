@@ -6,14 +6,15 @@ This module provides to communicate Libvirt server for PowerShell v5.1 or later.
 
 1. Download module archive from [release page](https://github.com/9506hqwy/pwsh-virt/releases).
 
-   | File | PS Edition |
-   | :--: | :--------: |
-   | PwshVirt_en-US.msi | Core, Desk |
-   | PwshVirt_ja-JP.msi | Core, Desk |
-   | PwshVirt-Desk.zip  | Core, Desk |
-   | PwshVirt-Core.zip  | Core |
+   |        File        |  PSVersion   |        Transport        |
+   | :----------------: | :----------: | :---------------------: |
+   | PwshVirt_en-US.msi |     5.1      |        TCP / TLS        |
+   | PwshVirt_ja-JP.msi |     5.1      |        TCP / TLS        |
+   | PwshVirt-Desk.zip  |     5.1      |        TCP / TLS        |
+   | PwshVirt-Core.zip  | 7.6 or later | TCP / TLS / Unix Domain |
 
 2. If need, remove Zone.Identifier from archive.
+
    ```powershell
    Unblock-File PwshVirt-Desk.zip
    ```
@@ -30,13 +31,15 @@ Now, authentication method `SASL` does not be implemented.
 Configure Libvirt server in */etc/libvirt/libvirtd.conf*
 
 * TCP
-  ```
+
+  ```text
   listen_tcp = 1
   auth_tcp=none
   ```
 
 * TLS
-  ```
+
+  ```text
   listen_tls = 1
   ```
 
@@ -58,7 +61,6 @@ Disconnect-VirtServer
 ## Help
 
 see [docs](./docs) directory.
-
 
 ## TODO
 
