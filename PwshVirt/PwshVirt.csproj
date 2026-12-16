@@ -46,7 +46,7 @@
   </ItemGroup>
 
   <ItemGroup Condition=" '$(TargetFramework)' == 'netstandard2.0' ">
-    <PackageReference Include="System.Text.Json" Version="8.0.6" />
+    <PackageReference Include="System.Text.Json" Version="11.0.1" />
     <None Update="PwshVirt-Desk.psd1">
       <link>PwshVirt.psd1</link>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
