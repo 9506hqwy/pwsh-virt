@@ -83,3 +83,9 @@ rm "/tmp/powershell_${PWSH_VERSION}-1.deb_amd64.deb"
 # Install PlatyPS
 # shellcheck disable=SC2016
 pwsh -c 'Install-Module -Name Microsoft.PowerShell.PlatyPS -Scope CurrentUser -Confirm:$False -Force'
+
+# Install dotnet 10.0
+curl -fsSLO --output-dir /tmp "https://dot.net/v1/dotnet-install.sh"
+chmod 755 /tmp/dotnet-install.sh
+/tmp/dotnet-install.sh --runtime dotnet --channel 10.0
+/tmp/dotnet-install.sh --runtime aspnetcore --channel 10.0
