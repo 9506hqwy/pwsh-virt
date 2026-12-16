@@ -17,6 +17,10 @@ updates:
       - dependency-name: "BenchmarkDotNet"
         update-types:
           - "version-update:semver-patch"
+      - dependency-name: "Microsoft.PowerShell.SDK"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
     cooldown:
       default-days: 7
   - package-ecosystem: "github-actions"
